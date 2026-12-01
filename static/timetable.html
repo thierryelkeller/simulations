@@ -48,7 +48,7 @@
   <div id="root"></div>
 
   <script type="text/babel">
-    const { useState, useMemo, useCallback, useEffect } = React;
+    const { useState, useMemo, useCallback } = React;
 
     // ============================================================================
     // SELF-CONTAINED LUCIDE ICON ADAPTER FOR BROWSER UMD
@@ -133,6 +133,26 @@
 
     const ALL_GRADES = ['7', '8', '9', '10', '11', '12'];
 
+    const SPECIAL_ROLES = [
+      { id: 'CLASSROOM', label: 'Classroom Teacher' },
+      { id: 'LST', label: 'LST (Learning Support)' },
+      { id: 'GUIDANCE', label: 'Guidance Counsellor' },
+      { id: 'HOCKEY_TEACHING', label: 'Hockey (Teaching)' },
+      { id: 'SOFTBALL_TEACHING', label: 'Softball (Teaching)' },
+    ];
+
+    const DEPARTMENTS = [
+      'General / Core',
+      'Mathematics',
+      'Science',
+      'English / ELA',
+      'Social Studies',
+      'French / FI',
+      'Physical Education & Academies',
+      'Practical Arts & Band',
+      'Student Services (LST / Guidance)',
+    ];
+
     const INITIAL_ROOMS = [
       { id: 'R101', name: 'Room 101', type: 'Classroom', capacity: 30 },
       { id: 'R102', name: 'Room 102', type: 'Classroom', capacity: 30 },
@@ -190,61 +210,61 @@
 
     // Staff with Language, Grade Band, FTE, and Part-Time Shift Preference ('FULL' | 'AM' | 'PM')
     const INITIAL_TEACHERS = [
-      { id: 'T01', name: 'Bayala, Claude', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
-      { id: 'T02', name: 'Bento-Teves, Gorette', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
-      { id: 'T03', name: 'Bevan, Michelle', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
-      { id: 'T04', name: 'Boila, Aaron', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
-      { id: 'T05', name: 'Bonnin, Christophe', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
-      { id: 'T06', name: 'Bray, Roxana', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
-      { id: 'T07', name: 'Briol, Alan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
-      { id: 'T08', name: 'Brolley, Sarah', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
-      { id: 'T09', name: 'Burns, Katelyn', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T10', name: 'Carranza, Jennifer', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
-      { id: 'T11', name: 'Cisse, Abdou', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T12', name: 'Contractor, Chhaya', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
-      { id: 'T13', name: 'Correia, Saul', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI1' },
-      { id: 'T14', name: 'Cotton, Chantelle', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T15', name: 'Denbrok, Jessica', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI2' },
-      { id: 'T16', name: 'Dent, Tania', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T17', name: 'Donald, Megan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'GYM1' },
-      { id: 'T18', name: 'Favelle, Chelsea', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SHOP' },
-      { id: 'T19', name: 'Friesen, Kelly', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'BAND' },
-      { id: 'T20', name: 'Fuentes, Don', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
-      { id: 'T21', name: 'Gougeon, Michelle', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
-      { id: 'T22', name: 'Grunsten, Cory', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
-      { id: 'T23', name: 'Harper, Kirkland', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
-      { id: 'T24', name: 'Hill, Tara', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
-      { id: 'T25', name: 'Hoydalo, Kylie', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
-      { id: 'T26', name: 'Isla, Isiah', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
-      { id: 'T27', name: 'Karpiak, John', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
-      { id: 'T28', name: 'Kendle, Matthew', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T29', name: 'Klym, Jesse', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
-      { id: 'T30', name: 'Labossiere, Nicholas', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T31', name: 'Loumi, Sofiene', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
-      { id: 'T32', name: 'MacGillivray, Allan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
-      { id: 'T33', name: 'Madrid, Nicolas', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
-      { id: 'T34', name: 'Madsen, Vanessa', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
-      { id: 'T35', name: 'Masi, Adam', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
-      { id: 'T36', name: 'Medeiros, Randy', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
-      { id: 'T37', name: 'Menzies, Cameron', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
-      { id: 'T38', name: 'Meyer, Roman', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
-      { id: 'T39', name: 'Neil, Melissa', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
-      { id: 'T40', name: 'Ngantian Angeles, Sabrina', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T41', name: 'North, Alan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
-      { id: 'T42', name: 'Onofriechuk, Stacie', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T43', name: 'Orysiuk, Dallas', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
-      { id: 'T44', name: 'Rasmussen, Dylan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
-      { id: 'T45', name: 'Rempel, Chris', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
-      { id: 'T46', name: 'Roberts, Gabriel', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
-      { id: 'T47', name: 'Sisk, Joel', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
-      { id: 'T48', name: 'Smith, Deanna', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
-      { id: 'T49', name: 'Stemkoski, Sarah Violet', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
-      { id: 'T50', name: 'Sylvestre, Dan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
-      { id: 'T51', name: 'Unger, Hailey', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
-      { id: 'T52', name: 'Varnes, Matthew', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T53', name: 'Wiens, Ryan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
-      { id: 'T54', name: 'Zagari, Caitlin', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T55', name: 'Zaurrini, Stefania', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
+      { id: 'T01', name: 'Bayala, Claude', lang: 'ENG', role: 'CLASSROOM', department: 'Mathematics', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101', teachableCourseIds: [] },
+      { id: 'T02', name: 'Bento-Teves, Gorette', lang: 'ENG', role: 'CLASSROOM', department: 'English / ELA', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102', teachableCourseIds: [] },
+      { id: 'T03', name: 'Bevan, Michelle', lang: 'ENG', role: 'CLASSROOM', department: 'Mathematics', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103', teachableCourseIds: [] },
+      { id: 'T04', name: 'Boila, Aaron', lang: 'ENG', role: 'CLASSROOM', department: 'Science', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104', teachableCourseIds: [] },
+      { id: 'T05', name: 'Bonnin, Christophe', lang: 'ENG', role: 'CLASSROOM', department: 'French / FI', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105', teachableCourseIds: [] },
+      { id: 'T06', name: 'Bray, Roxana', lang: 'ENG', role: 'SOFTBALL_TEACHING', department: 'Physical Education & Academies', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106', teachableCourseIds: [] },
+      { id: 'T07', name: 'Briol, Alan', lang: 'ENG', role: 'CLASSROOM', department: 'Social Studies', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107', teachableCourseIds: [] },
+      { id: 'T08', name: 'Brolley, Sarah', lang: 'ENG', role: 'CLASSROOM', department: 'English / ELA', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108', teachableCourseIds: [] },
+      { id: 'T09', name: 'Burns, Katelyn', lang: 'ENG', role: 'CLASSROOM', department: 'Mathematics', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201', teachableCourseIds: [] },
+      { id: 'T10', name: 'Carranza, Jennifer', lang: 'ENG', role: 'CLASSROOM', department: 'English / ELA', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202', teachableCourseIds: [] },
+      { id: 'T11', name: 'Cisse, Abdou', lang: 'ENG', role: 'CLASSROOM', department: 'Mathematics', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203', teachableCourseIds: [] },
+      { id: 'T12', name: 'Contractor, Chhaya', lang: 'ENG', role: 'SOFTBALL_TEACHING', department: 'Physical Education & Academies', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204', teachableCourseIds: [] },
+      { id: 'T13', name: 'Correia, Saul', lang: 'ENG', role: 'CLASSROOM', department: 'Science', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI1', teachableCourseIds: [] },
+      { id: 'T14', name: 'Cotton, Chantelle', lang: 'ENG', role: 'CLASSROOM', department: 'Social Studies', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201', teachableCourseIds: [] },
+      { id: 'T15', name: 'Denbrok, Jessica', lang: 'ENG', role: 'CLASSROOM', department: 'Science', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI2', teachableCourseIds: [] },
+      { id: 'T16', name: 'Dent, Tania', lang: 'ENG', role: 'CLASSROOM', department: 'English / ELA', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203', teachableCourseIds: [] },
+      { id: 'T17', name: 'Donald, Megan', lang: 'ENG', role: 'HOCKEY_TEACHING', department: 'Physical Education & Academies', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'GYM1', teachableCourseIds: [] },
+      { id: 'T18', name: 'Favelle, Chelsea', lang: 'ENG', role: 'CLASSROOM', department: 'Practical Arts & Band', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SHOP', teachableCourseIds: [] },
+      { id: 'T19', name: 'Friesen, Kelly', lang: 'ENG', role: 'CLASSROOM', department: 'Practical Arts & Band', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'BAND', teachableCourseIds: [] },
+      { id: 'T20', name: 'Fuentes, Don', lang: 'ENG', role: 'LST', department: 'Student Services (LST / Guidance)', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101', teachableCourseIds: [] },
+      { id: 'T21', name: 'Gougeon, Michelle', lang: 'ENG', role: 'GUIDANCE', department: 'Student Services (LST / Guidance)', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102', teachableCourseIds: [] },
+      { id: 'T22', name: 'Grunsten, Cory', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103', teachableCourseIds: [] },
+      { id: 'T23', name: 'Harper, Kirkland', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104', teachableCourseIds: [] },
+      { id: 'T24', name: 'Hill, Tara', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105', teachableCourseIds: [] },
+      { id: 'T25', name: 'Hoydalo, Kylie', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106', teachableCourseIds: [] },
+      { id: 'T26', name: 'Isla, Isiah', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107', teachableCourseIds: [] },
+      { id: 'T27', name: 'Karpiak, John', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108', teachableCourseIds: [] },
+      { id: 'T28', name: 'Kendle, Matthew', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201', teachableCourseIds: [] },
+      { id: 'T29', name: 'Klym, Jesse', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202', teachableCourseIds: [] },
+      { id: 'T30', name: 'Labossiere, Nicholas', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203', teachableCourseIds: [] },
+      { id: 'T31', name: 'Loumi, Sofiene', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204', teachableCourseIds: [] },
+      { id: 'T32', name: 'MacGillivray, Allan', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101', teachableCourseIds: [] },
+      { id: 'T33', name: 'Madrid, Nicolas', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102', teachableCourseIds: [] },
+      { id: 'T34', name: 'Madsen, Vanessa', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103', teachableCourseIds: [] },
+      { id: 'T35', name: 'Masi, Adam', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104', teachableCourseIds: [] },
+      { id: 'T36', name: 'Medeiros, Randy', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105', teachableCourseIds: [] },
+      { id: 'T37', name: 'Menzies, Cameron', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106', teachableCourseIds: [] },
+      { id: 'T38', name: 'Meyer, Roman', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107', teachableCourseIds: [] },
+      { id: 'T39', name: 'Neil, Melissa', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108', teachableCourseIds: [] },
+      { id: 'T40', name: 'Ngantian Angeles, Sabrina', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201', teachableCourseIds: [] },
+      { id: 'T41', name: 'North, Alan', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202', teachableCourseIds: [] },
+      { id: 'T42', name: 'Onofriechuk, Stacie', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203', teachableCourseIds: [] },
+      { id: 'T43', name: 'Orysiuk, Dallas', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204', teachableCourseIds: [] },
+      { id: 'T44', name: 'Rasmussen, Dylan', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101', teachableCourseIds: [] },
+      { id: 'T45', name: 'Rempel, Chris', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102', teachableCourseIds: [] },
+      { id: 'T46', name: 'Roberts, Gabriel', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103', teachableCourseIds: [] },
+      { id: 'T47', name: 'Sisk, Joel', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104', teachableCourseIds: [] },
+      { id: 'T48', name: 'Smith, Deanna', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105', teachableCourseIds: [] },
+      { id: 'T49', name: 'Stemkoski, Sarah Violet', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106', teachableCourseIds: [] },
+      { id: 'T50', name: 'Sylvestre, Dan', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107', teachableCourseIds: [] },
+      { id: 'T51', name: 'Unger, Hailey', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108', teachableCourseIds: [] },
+      { id: 'T52', name: 'Varnes, Matthew', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201', teachableCourseIds: [] },
+      { id: 'T53', name: 'Wiens, Ryan', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202', teachableCourseIds: [] },
+      { id: 'T54', name: 'Zagari, Caitlin', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203', teachableCourseIds: [] },
+      { id: 'T55', name: 'Zaurrini, Stefania', lang: 'ENG', role: 'CLASSROOM', department: 'General / Core', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204', teachableCourseIds: [] },
     ];
 
     // Non-Negotiable Sports Academies (Hockey & Softball by Individual Grades — replaces compulsory Phys Ed)
@@ -532,6 +552,138 @@
       return teacherLang === courseTrack;
     };
 
+    const getRoleBadgeStyle = (role) => {
+      switch (role) {
+        case 'LST':
+          return 'bg-purple-100 text-purple-800 border-purple-300';
+        case 'GUIDANCE':
+          return 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-300';
+        case 'HOCKEY_TEACHING':
+          return 'bg-sky-100 text-sky-800 border-sky-300';
+        case 'SOFTBALL_TEACHING':
+          return 'bg-amber-100 text-amber-800 border-amber-300';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-300';
+      }
+    };
+
+    const getRoleLabel = (role) => {
+      return SPECIAL_ROLES.find((r) => r.id === role)?.label || 'Classroom Teacher';
+    };
+
+    const canTeacherTeachCourse = (teacher, course) => {
+      if (!teacher || !course) return true;
+      const list = teacher.teachableCourseIds;
+      if (!Array.isArray(list) || list.length === 0) return true;
+      return list.includes(course.id);
+    };
+
+    // ============================================================================
+    // TOPIC & GRADE HELPERS FOR TEACHER COURSE SELECTION & CLICKABLE GRADES
+    // ============================================================================
+
+    const COURSE_TOPICS = [
+      'All Topics',
+      'Mathematics',
+      'Science',
+      'English / ELA',
+      'Social Studies',
+      'French / FI',
+      'Physical Education',
+      'Practical Arts & Band',
+      'Other',
+    ];
+
+    const inferCourseTopic = (course) => {
+      const text = `${course?.title || ''} ${course?.id || ''}`.toLowerCase();
+      if (/\b(math|mathématiques|pre-calculus|pré-calcul|calculus|algebra|geometry)\b/.test(text)) {
+        return 'Mathematics';
+      }
+      if (/\b(science|sciences|chemistry|chimie|physics|physique|biology|biologie)\b/.test(text)) {
+        return 'Science';
+      }
+      if (/\b(ela|english|literary)\b/.test(text)) {
+        return 'English / ELA';
+      }
+      if (/\b(social studies|sc\.?\s*humaines|histoire|global issues|history)\b/.test(text)) {
+        return 'Social Studies';
+      }
+      if (/\b(french|français|francais)\b/.test(text)) {
+        return 'French / FI';
+      }
+      if (course?.isPhysEd || /\b(phys ed|éducation physique|education physique|pe)\b/.test(text)) {
+        return 'Physical Education';
+      }
+      if (/\b(practical arts|band|music|shop|arts)\b/.test(text)) {
+        return 'Practical Arts & Band';
+      }
+      return 'Other';
+    };
+
+    const normalizeTeacherGrades = (teacher) => {
+      if (Array.isArray(teacher?.teachableGrades) && teacher.teachableGrades.length > 0) {
+        return teacher.teachableGrades
+          .map(String)
+          .filter((g) => ALL_GRADES.includes(g))
+          .sort((a, b) => Number(a) - Number(b));
+      }
+      const bands = Array.isArray(teacher?.bands) ? teacher.bands : [];
+      const set = new Set();
+      bands.forEach((b) => {
+        if (b === '7-8') {
+          set.add('7');
+          set.add('8');
+        } else if (b === '9') {
+          set.add('9');
+        } else if (b === '10-12') {
+          set.add('10');
+          set.add('11');
+          set.add('12');
+        } else if (ALL_GRADES.includes(String(b))) {
+          set.add(String(b));
+        }
+      });
+      return Array.from(set).sort((a, b) => Number(a) - Number(b));
+    };
+
+    const gradesToBands = (grades) => {
+      const set = new Set();
+      (grades || []).forEach((g) => {
+        const num = Number(g);
+        if (num === 7 || num === 8) set.add('7-8');
+        else if (num === 9) set.add('9');
+        else if (num >= 10 && num <= 12) set.add('10-12');
+      });
+      return Array.from(set);
+    };
+
+    const getCourseGradesSet = (course, cohortMap) => {
+      const grades = new Set();
+      if (!course) return grades;
+      if (course.mode === 'FIXED_BLOCK' || course.band === '10-12') {
+        ['10', '11', '12'].forEach((g) => grades.add(g));
+        return grades;
+      }
+      const targets = course.targetCohorts?.length ? course.targetCohorts : [course.cohortId];
+      targets.forEach((cid) => {
+        const coh = cohortMap?.[cid];
+        if (coh?.grade && ALL_GRADES.includes(String(coh.grade))) {
+          grades.add(String(coh.grade));
+        } else if (cid) {
+          const m = String(cid).match(/^(7|8|9|10|11|12)/);
+          if (m) grades.add(m[1]);
+        }
+      });
+      if (grades.size === 0) {
+        if (course.band === '9') grades.add('9');
+        else if (course.band === '7-8') {
+          grades.add('7');
+          grades.add('8');
+        }
+      }
+      return grades;
+    };
+
     // ============================================================================
     // CSV SCHEMAS, TEMPLATES & PARSER
     // ============================================================================
@@ -751,7 +903,22 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
       const [toastMessage, setToastMessage] = useState(null);
 
       const [newCohort, setNewCohort] = useState({ id: '', name: '', grade: '7', track: 'ENG', homeRoom: 'R101' });
-      const [newTeacher, setNewTeacher] = useState({ name: '', lang: 'ENG', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' });
+      const [newTeacher, setNewTeacher] = useState({
+        name: '',
+        lang: 'ENG',
+        role: 'CLASSROOM',
+        department: 'General / Core',
+        bands: ['7-8'],
+        teachableGrades: ['7', '8'],
+        fte: 1.0,
+        maxPeriods: 24,
+        ptShift: 'FULL',
+        defaultRoom: 'R101',
+        teachableCourseIds: [],
+      });
+      const [newTeacherTopic, setNewTeacherTopic] = useState('All Topics');
+      const [newTeacherCoursePick, setNewTeacherCoursePick] = useState('');
+      const [teacherCoursePickers, setTeacherCoursePickers] = useState({});
       const [newCourse, setNewCourse] = useState({
         title: '',
         track: 'ENG',
@@ -934,17 +1101,36 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
           const t1 = teacherMap[course.teacher1Id];
           const t2 = course.isDyad && course.teacher2Id ? teacherMap[course.teacher2Id] : null;
 
+          if (t1 && !canTeacherTeachCourse(t1, course)) {
+            conflicts.push(`Subject Eligibility: "${course.title}" is not listed in ${t1.name}'s teachable courses`);
+          }
+          if (t2 && !canTeacherTeachCourse(t2, course)) {
+            conflicts.push(`Dyad Subject Eligibility: "${course.title}" is not listed in ${t2.name}'s teachable courses`);
+          }
           if (t1 && !isLanguageCompatible(t1.lang, course.track)) {
             conflicts.push(`Language Mismatch: ${t1.name} (${t1.lang}) cannot teach ${course.track}`);
           }
           if (t2 && !isLanguageCompatible(t2.lang, course.track)) {
             conflicts.push(`Dyad Language Mismatch: ${t2.name} (${t2.lang}) cannot teach ${course.track}`);
           }
-          if (t1 && !t1.bands.includes(course.band)) {
-            conflicts.push(`Grade Band Warning: ${t1.name} specializes in Gr ${t1.bands.join(', ')}`);
+          const t1Grades = normalizeTeacherGrades(t1);
+          const courseGrades = getCourseGradesSet(course, cohortMap);
+          if (t1 && t1Grades.length > 0 && courseGrades.size > 0) {
+            const matchesGrade = Array.from(courseGrades).some((g) => t1Grades.includes(g));
+            if (!matchesGrade) {
+              conflicts.push(
+                `Grade Warning: ${t1.name} teaches Gr ${t1Grades.join(', ')} (course is Gr ${Array.from(courseGrades).join(', ')})`
+              );
+            }
           }
-          if (t2 && !t2.bands.includes(course.band)) {
-            conflicts.push(`Dyad Grade Band Warning: ${t2.name} specializes in Gr ${t2.bands.join(', ')}`);
+          const t2Grades = normalizeTeacherGrades(t2);
+          if (t2 && t2Grades.length > 0 && courseGrades.size > 0) {
+            const matchesGrade2 = Array.from(courseGrades).some((g) => t2Grades.includes(g));
+            if (!matchesGrade2) {
+              conflicts.push(
+                `Dyad Grade Warning: ${t2.name} teaches Gr ${t2Grades.join(', ')} (course is Gr ${Array.from(courseGrades).join(', ')})`
+              );
+            }
           }
           if (t1 && !isPeriodAllowedForTeacherShift(t1, periodId)) {
             conflicts.push(
@@ -1084,6 +1270,8 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
 
           const t1 = teacherMap[course.teacher1Id];
           const t2 = course.isDyad && course.teacher2Id ? teacherMap[course.teacher2Id] : null;
+          if (t1 && !canTeacherTeachCourse(t1, course)) return false;
+          if (t2 && !canTeacherTeachCourse(t2, course)) return false;
           if (t1 && !isPeriodAllowedForTeacherShift(t1, periodId)) return false;
           if (t2 && !isPeriodAllowedForTeacherShift(t2, periodId)) return false;
 
@@ -3123,21 +3311,58 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                ==================================================================== */}
             {activeTab === 'staff' && (
               <div className="space-y-4">
-                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                  <h2 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                  <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                     <UserCheck className="w-4 h-4 text-indigo-600" />
-                    Add Teacher (Language, Grade Band, Prorated FTE &amp; Part-Time Shift)
+                    Add Teacher (English Default, Special Role, Department, Clickable Grades &amp; Courses)
                   </h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-8 gap-3 items-end text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-9 gap-3 items-end text-xs">
                     <div className="lg:col-span-2">
                       <label className="block font-semibold text-slate-600 mb-1">Teacher Name</label>
                       <input
                         type="text"
-                        placeholder="e.g. Mme. Beaulieu"
+                        placeholder="e.g. Mr. Anderson"
                         value={newTeacher.name}
                         onChange={(e) => setNewTeacher({ ...newTeacher, name: e.target.value })}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300"
                       />
+                    </div>
+                    <div>
+                      <label className="block font-semibold text-slate-600 mb-1">Special Role</label>
+                      <select
+                        value={newTeacher.role}
+                        onChange={(e) => {
+                          const role = e.target.value;
+                          const department =
+                            role === 'LST' || role === 'GUIDANCE'
+                              ? 'Student Services (LST / Guidance)'
+                              : role === 'HOCKEY_TEACHING' || role === 'SOFTBALL_TEACHING'
+                              ? 'Physical Education & Academies'
+                              : newTeacher.department;
+                          setNewTeacher({ ...newTeacher, role, department });
+                        }}
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold"
+                      >
+                        {SPECIAL_ROLES.map((r) => (
+                          <option key={r.id} value={r.id}>
+                            {r.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block font-semibold text-slate-600 mb-1">Department</label>
+                      <select
+                        value={newTeacher.department}
+                        onChange={(e) => setNewTeacher({ ...newTeacher, department: e.target.value })}
+                        className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"
+                      >
+                        {DEPARTMENTS.map((dept) => (
+                          <option key={dept} value={dept}>
+                            {dept}
+                          </option>
+                        ))}
+                      </select>
                     </div>
                     <div>
                       <label className="block font-semibold text-slate-600 mb-1">Language</label>
@@ -3149,21 +3374,6 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                         <option value="ENG">English (ENG)</option>
                         <option value="FI">French (FI)</option>
                         <option value="BILINGUAL">Bilingual</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block font-semibold text-slate-600 mb-1">Grade Band</label>
-                      <select
-                        value={newTeacher.bands.join(',')}
-                        onChange={(e) => setNewTeacher({ ...newTeacher, bands: e.target.value.split(',') })}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"
-                      >
-                        <option value="7-8">Grades 7–8</option>
-                        <option value="9">Grade 9</option>
-                        <option value="10-12">Grades 10–12</option>
-                        <option value="7-8,9">Grades 7–9</option>
-                        <option value="9,10-12">Grades 9–12</option>
-                        <option value="7-8,9,10-12">All Grades (7–12)</option>
                       </select>
                     </div>
                     <div>
@@ -3189,7 +3399,7 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                       </select>
                     </div>
                     <div>
-                      <label className="block font-semibold text-slate-600 mb-1">Max Teaching Cap</label>
+                      <label className="block font-semibold text-slate-600 mb-1">Max Cap</label>
                       <input
                         type="number"
                         min={1}
@@ -3200,7 +3410,7 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                       />
                     </div>
                     <div>
-                      <label className="block font-semibold text-slate-600 mb-1">PT Free-Time Rule</label>
+                      <label className="block font-semibold text-slate-600 mb-1">PT Shift</label>
                       <select
                         disabled={newTeacher.fte >= 1.0}
                         value={newTeacher.fte >= 1.0 ? 'FULL' : newTeacher.ptShift}
@@ -3208,32 +3418,199 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white disabled:bg-slate-100 disabled:text-slate-400"
                       >
                         <option value="FULL">Full-Time</option>
-                        <option value="AM">Free at End of Day (AM)</option>
-                        <option value="PM">Free at Start of Day (PM)</option>
+                        <option value="AM">Free End (AM)</option>
+                        <option value="PM">Free Start (PM)</option>
                       </select>
                     </div>
                     <button
                       onClick={() => {
                         if (!newTeacher.name.trim()) return;
+                        const grades = normalizeTeacherGrades(newTeacher);
                         setTeachers((prev) => [
                           ...prev,
-                          { ...newTeacher, id: `T-${Date.now()}`, name: newTeacher.name.trim() },
+                          {
+                            ...newTeacher,
+                            id: `T-${Date.now()}`,
+                            name: newTeacher.name.trim(),
+                            teachableGrades: grades,
+                            bands: gradesToBands(grades),
+                          },
                         ]);
                         setNewTeacher({
                           name: '',
                           lang: 'ENG',
+                          role: 'CLASSROOM',
+                          department: 'General / Core',
                           bands: ['7-8'],
+                          teachableGrades: ['7', '8'],
                           fte: 1.0,
                           maxPeriods: 24,
                           ptShift: 'FULL',
                           defaultRoom: 'R101',
+                          teachableCourseIds: [],
                         });
+                        setNewTeacherCoursePick('');
                         notify('Added teacher to staff directory.');
                       }}
                       className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold cursor-pointer"
                     >
                       + Add Teacher
                     </button>
+                  </div>
+
+                  {/* Clickable Grades (7-12) & Linked Topic/Course Selector for New Teacher */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-100 text-xs">
+                    <div className="lg:col-span-5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                      <div className="flex items-center justify-between mb-1.5">
+                        <span className="font-bold text-slate-700">Clickable Teachable Grades:</span>
+                        <div className="flex items-center gap-2 text-[10px] font-semibold">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setNewTeacher((prev) => ({
+                                ...prev,
+                                teachableGrades: [...ALL_GRADES],
+                                bands: gradesToBands(ALL_GRADES),
+                              }))
+                            }
+                            className="text-indigo-600 hover:underline cursor-pointer"
+                          >
+                            All 7–12
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setNewTeacher((prev) => ({
+                                ...prev,
+                                teachableGrades: [],
+                                bands: [],
+                              }))
+                            }
+                            className="text-slate-500 hover:underline cursor-pointer"
+                          >
+                            Clear
+                          </button>
+                        </div>
+                      </div>
+                      <div className="grid grid-cols-6 gap-1.5">
+                        {ALL_GRADES.map((g) => {
+                          const currentGrades = normalizeTeacherGrades(newTeacher);
+                          const active = currentGrades.includes(g);
+                          return (
+                            <button
+                              key={g}
+                              type="button"
+                              onClick={() => {
+                                const next = active
+                                  ? currentGrades.filter((item) => item !== g)
+                                  : [...currentGrades, g].sort((a, b) => Number(a) - Number(b));
+                                setNewTeacher((prev) => ({
+                                  ...prev,
+                                  teachableGrades: next,
+                                  bands: gradesToBands(next),
+                                }));
+                              }}
+                              className={`py-1.5 px-1 rounded-lg border text-[11px] font-bold transition cursor-pointer ${
+                                active
+                                  ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
+                                  : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                              }`}
+                            >
+                              Gr {g}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-7 bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-slate-700">
+                          Teachable Courses (Topic &rarr; Course &rarr; Add):
+                        </span>
+                        <span className="text-[10px] text-slate-500">
+                          {newTeacher.teachableCourseIds.length === 0
+                            ? 'None added yet (allows all if empty)'
+                            : `${newTeacher.teachableCourseIds.length} course(s) added`}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                        <select
+                          value={newTeacherTopic}
+                          onChange={(e) => {
+                            setNewTeacherTopic(e.target.value);
+                            setNewTeacherCoursePick('');
+                          }}
+                          className="w-full sm:w-40 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] font-semibold text-slate-800 cursor-pointer"
+                        >
+                          {COURSE_TOPICS.map((tp) => (
+                            <option key={tp} value={tp}>
+                              {tp}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          value={newTeacherCoursePick}
+                          onChange={(e) => setNewTeacherCoursePick(e.target.value)}
+                          className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-[11px] text-slate-800 cursor-pointer"
+                        >
+                          <option value="">-- Select a course --</option>
+                          {courses
+                            .filter((c) => !newTeacher.teachableCourseIds.includes(c.id))
+                            .filter((c) => newTeacherTopic === 'All Topics' || inferCourseTopic(c) === newTeacherTopic)
+                            .map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.title} ({c.mode === 'COHORT' ? c.cohortId : `Blk ${c.fixedBlock}`}, {c.term})
+                              </option>
+                            ))}
+                        </select>
+
+                        <button
+                          type="button"
+                          disabled={!newTeacherCoursePick}
+                          onClick={() => {
+                            if (!newTeacherCoursePick) return;
+                            setNewTeacher((prev) => ({
+                              ...prev,
+                              teachableCourseIds: [...prev.teachableCourseIds, newTeacherCoursePick],
+                            }));
+                            setNewTeacherCoursePick('');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-300 text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
+                        >
+                          + Add Course
+                        </button>
+                      </div>
+
+                      {newTeacher.teachableCourseIds.length > 0 && (
+                        <div className="flex flex-wrap gap-1 pt-0.5">
+                          {newTeacher.teachableCourseIds.map((cid) => {
+                            const cObj = courseMap[cid];
+                            return (
+                              <span
+                                key={cid}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-900 text-[10px] font-medium"
+                              >
+                                <span>{cObj ? cObj.title : cid}</span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setNewTeacher((prev) => ({
+                                      ...prev,
+                                      teachableCourseIds: prev.teachableCourseIds.filter((id) => id !== cid),
+                                    }))
+                                  }
+                                  className="text-indigo-600 hover:text-rose-600 cursor-pointer"
+                                >
+                                  <X className="w-2.5 h-2.5" />
+                                </button>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -3242,11 +3619,11 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                     <thead>
                       <tr className="bg-slate-900 text-white">
                         <th className="p-3">Staff Member</th>
-                        <th className="p-3">Lang &amp; Band</th>
-                        <th className="p-3">FTE &amp; Part-Time Shift</th>
+                        <th className="p-3">Role, Dept, Grades &amp; Courses</th>
+                        <th className="p-3">Language &amp; FTE</th>
                         <th className="p-3">Max Cap</th>
-                        <th className="p-3 w-48">Sem 1 Load / Preps</th>
-                        <th className="p-3 w-48">Sem 2 Load / Preps</th>
+                        <th className="p-3 w-44">Sem 1 Load / Preps</th>
+                        <th className="p-3 w-44">Sem 2 Load / Preps</th>
                         <th className="p-3">Compliance Status</th>
                         <th className="p-3 text-right">Actions</th>
                       </tr>
@@ -3255,160 +3632,365 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                       {teachers.map((teacher) => {
                         const st = teacherStats[teacher.id];
                         if (!st) return null;
-                        const s1Pct = Math.min(100, Math.round((st.s1Core / st.contractedCore) * 100));
-                        const s2Pct = Math.min(100, Math.round((st.s2Core / st.contractedCore) * 100));
+                        const peakPct = Math.min(100, Math.round((st.peakLoad / st.contractedCore) * 100));
+                        const selectedCourseIds = Array.isArray(teacher.teachableCourseIds)
+                          ? teacher.teachableCourseIds
+                          : [];
+                        const teacherGrades = normalizeTeacherGrades(teacher);
+                        const pickerState = teacherCoursePickers[teacher.id] || {
+                          topic: 'All Topics',
+                          courseId: '',
+                        };
+                        const filteredCoursesForTeacher = courses
+                          .filter((c) => !selectedCourseIds.includes(c.id))
+                          .filter(
+                            (c) => pickerState.topic === 'All Topics' || inferCourseTopic(c) === pickerState.topic
+                          );
 
                         return (
-                          <tr key={teacher.id} className="hover:bg-slate-50">
-                            <td className="p-3 font-bold text-slate-900">
+                          <tr key={teacher.id} className="hover:bg-slate-50 align-top">
+                            <td className="p-3 font-bold text-slate-900 whitespace-nowrap">
                               <span className="text-[10px] font-mono text-slate-400 mr-1.5">{teacher.id}</span>
                               {teacher.name}
                             </td>
-                            <td className="p-3">
+                            <td className="p-3 min-w-[290px] space-y-2">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <select
-                                  value={teacher.lang}
+                                  value={teacher.role || 'CLASSROOM'}
                                   onChange={(e) => {
-                                    const lang = e.target.value;
+                                    const role = e.target.value;
                                     setTeachers((prev) =>
-                                      prev.map((t) => (t.id === teacher.id ? { ...t, lang } : t))
+                                      prev.map((t) => (t.id === teacher.id ? { ...t, role } : t))
                                     );
                                   }}
-                                  className={`px-2 py-0.5 rounded font-semibold border text-[10px] cursor-pointer ${getTrackBadgeStyle(
-                                    teacher.lang
+                                  className={`px-2 py-0.5 rounded font-bold border text-[10px] cursor-pointer ${getRoleBadgeStyle(
+                                    teacher.role || 'CLASSROOM'
                                   )}`}
                                 >
-                                  <option value="ENG">ENG</option>
-                                  <option value="FI">FI</option>
-                                  <option value="BILINGUAL">BILINGUAL</option>
+                                  {SPECIAL_ROLES.map((r) => (
+                                    <option key={r.id} value={r.id}>
+                                      {r.label}
+                                    </option>
+                                  ))}
                                 </select>
                                 <select
-                                  value={teacher.bands.join(',')}
+                                  value={teacher.department || 'General / Core'}
                                   onChange={(e) => {
-                                    const bands = e.target.value.split(',');
+                                    const department = e.target.value;
                                     setTeachers((prev) =>
-                                      prev.map((t) => (t.id === teacher.id ? { ...t, bands } : t))
+                                      prev.map((t) => (t.id === teacher.id ? { ...t, department } : t))
                                     );
                                   }}
                                   className="px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 font-medium text-[11px] cursor-pointer"
                                 >
-                                  <option value="7-8">Gr 7–8</option>
-                                  <option value="9">Gr 9</option>
-                                  <option value="10-12">Gr 10–12</option>
-                                  <option value="7-8,9">Gr 7–9</option>
-                                  <option value="9,10-12">Gr 9–12</option>
-                                  <option value="7-8,9,10-12">All (7–12)</option>
+                                  {DEPARTMENTS.map((dept) => (
+                                    <option key={dept} value={dept}>
+                                      {dept}
+                                    </option>
+                                  ))}
                                 </select>
                               </div>
+
+                              {/* Clickable Grade-by-Grade Selector (7-12) */}
+                              <div className="space-y-1">
+                                <div className="flex items-center justify-between text-[10px] text-slate-500">
+                                  <span>
+                                    Grades:{' '}
+                                    <strong className="text-slate-700">
+                                      {teacherGrades.length > 0 ? `Gr ${teacherGrades.join(', ')}` : 'None Selected'}
+                                    </strong>
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      const hasAll = teacherGrades.length === ALL_GRADES.length;
+                                      const next = hasAll ? [] : [...ALL_GRADES];
+                                      setTeachers((prev) =>
+                                        prev.map((t) =>
+                                          t.id === teacher.id
+                                            ? { ...t, teachableGrades: next, bands: gradesToBands(next) }
+                                            : t
+                                        )
+                                      );
+                                    }}
+                                    className="text-indigo-600 hover:underline font-semibold cursor-pointer"
+                                  >
+                                    {teacherGrades.length === ALL_GRADES.length ? 'Clear All' : 'All 7–12'}
+                                  </button>
+                                </div>
+                                <div className="grid grid-cols-6 gap-1">
+                                  {ALL_GRADES.map((g) => {
+                                    const isActive = teacherGrades.includes(g);
+                                    return (
+                                      <button
+                                        key={g}
+                                        type="button"
+                                        onClick={() => {
+                                          const next = isActive
+                                            ? teacherGrades.filter((item) => item !== g)
+                                            : [...teacherGrades, g].sort((a, b) => Number(a) - Number(b));
+                                          setTeachers((prev) =>
+                                            prev.map((t) =>
+                                              t.id === teacher.id
+                                                ? { ...t, teachableGrades: next, bands: gradesToBands(next) }
+                                                : t
+                                            )
+                                          );
+                                        }}
+                                        className={`py-1 px-1 rounded border text-[10px] font-bold transition cursor-pointer ${
+                                          isActive
+                                            ? 'bg-indigo-600 text-white border-indigo-700 shadow-2xs'
+                                            : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                                        }`}
+                                      >
+                                        Gr {g}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+
+                              {/* Linked Topic Dropdown + Course Dropdown + Add Course Button */}
+                              <div className="space-y-1.5 pt-1 border-t border-slate-100">
+                                <div className="flex items-center justify-between text-[10px] text-slate-500">
+                                  <span>
+                                    Teachable Courses:{' '}
+                                    <strong className="text-slate-700">
+                                      {selectedCourseIds.length === 0
+                                        ? 'All Courses (Unrestricted)'
+                                        : `${selectedCourseIds.length} Selected`}
+                                    </strong>
+                                  </span>
+                                  {selectedCourseIds.length > 0 && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setTeachers((prev) =>
+                                          prev.map((t) =>
+                                            t.id === teacher.id ? { ...t, teachableCourseIds: [] } : t
+                                          )
+                                        )
+                                      }
+                                      className="text-indigo-600 hover:underline font-semibold cursor-pointer"
+                                    >
+                                      Allow All
+                                    </button>
+                                  )}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <select
+                                    value={pickerState.topic}
+                                    onChange={(e) => {
+                                      const nextTopic = e.target.value;
+                                      setTeacherCoursePickers((prev) => ({
+                                        ...prev,
+                                        [teacher.id]: { topic: nextTopic, courseId: '' },
+                                      }));
+                                    }}
+                                    aria-label={`Select subject topic for ${teacher.name}`}
+                                    className="px-2 py-1 rounded border border-slate-300 bg-white text-[11px] font-semibold text-slate-800 cursor-pointer"
+                                  >
+                                    {COURSE_TOPICS.map((tp) => (
+                                      <option key={tp} value={tp}>
+                                        {tp}
+                                      </option>
+                                    ))}
+                                  </select>
+
+                                  <select
+                                    value={pickerState.courseId}
+                                    onChange={(e) => {
+                                      const cid = e.target.value;
+                                      setTeacherCoursePickers((prev) => ({
+                                        ...prev,
+                                        [teacher.id]: { ...pickerState, courseId: cid },
+                                      }));
+                                    }}
+                                    aria-label={`Select course for ${teacher.name}`}
+                                    className="flex-1 min-w-[140px] px-2 py-1 rounded border border-slate-300 bg-white text-[11px] text-slate-800 cursor-pointer"
+                                  >
+                                    <option value="">-- Choose course --</option>
+                                    {filteredCoursesForTeacher.map((c) => (
+                                      <option key={c.id} value={c.id}>
+                                        {c.title} ({c.mode === 'COHORT' ? c.cohortId : `Blk ${c.fixedBlock}`}, {c.term})
+                                      </option>
+                                    ))}
+                                  </select>
+
+                                  <button
+                                    type="button"
+                                    disabled={!pickerState.courseId}
+                                    onClick={() => {
+                                      if (!pickerState.courseId) return;
+                                      setTeachers((prev) =>
+                                        prev.map((t) => {
+                                          if (t.id !== teacher.id) return t;
+                                          const curr = Array.isArray(t.teachableCourseIds)
+                                            ? t.teachableCourseIds
+                                            : [];
+                                          if (curr.includes(pickerState.courseId)) return t;
+                                          return { ...t, teachableCourseIds: [...curr, pickerState.courseId] };
+                                        })
+                                      );
+                                      setTeacherCoursePickers((prev) => ({
+                                        ...prev,
+                                        [teacher.id]: { ...pickerState, courseId: '' },
+                                      }));
+                                    }}
+                                    className="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-300 text-white text-[11px] font-semibold whitespace-nowrap cursor-pointer disabled:cursor-not-allowed"
+                                  >
+                                    Add Course
+                                  </button>
+                                </div>
+
+                                {selectedCourseIds.length > 0 && (
+                                  <div className="flex flex-wrap gap-1 pt-0.5">
+                                    {selectedCourseIds.map((cid) => {
+                                      const cObj = courseMap[cid];
+                                      return (
+                                        <span
+                                          key={cid}
+                                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-indigo-50 border border-indigo-200 text-indigo-900 text-[10px] font-medium"
+                                        >
+                                          <span className="truncate max-w-[150px]">
+                                            {cObj ? cObj.title : cid}
+                                          </span>
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              setTeachers((prev) =>
+                                                prev.map((t) =>
+                                                  t.id === teacher.id
+                                                    ? {
+                                                        ...t,
+                                                        teachableCourseIds: (t.teachableCourseIds || []).filter(
+                                                          (id) => id !== cid
+                                                        ),
+                                                      }
+                                                    : t
+                                                )
+                                              )
+                                            }
+                                            className="text-indigo-600 hover:text-rose-600 cursor-pointer"
+                                            title="Remove course"
+                                          >
+                                            <X className="w-2.5 h-2.5" />
+                                          </button>
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                              </div>
                             </td>
-                            <td className="p-3">
-                              <div className="flex items-center gap-1.5">
+                            <td className="p-3 whitespace-nowrap">
+                              <select
+                                value={teacher.lang || 'ENG'}
+                                onChange={(e) => {
+                                  const lang = e.target.value;
+                                  setTeachers((prev) =>
+                                    prev.map((t) => (t.id === teacher.id ? { ...t, lang } : t))
+                                  );
+                                }}
+                                className={`px-2 py-0.5 rounded font-bold border text-[11px] cursor-pointer ${getTrackBadgeStyle(
+                                  teacher.lang || 'ENG'
+                                )}`}
+                              >
+                                <option value="ENG">English (ENG)</option>
+                                <option value="FI">French (FI)</option>
+                                <option value="BILINGUAL">Bilingual</option>
+                              </select>
+                              <div className="mt-1.5 flex items-center gap-1">
+                                <label htmlFor={`fte-${teacher.id}`} className="sr-only">
+                                  FTE for {teacher.name}
+                                </label>
                                 <select
-                                  value={teacher.fte}
+                                  id={`fte-${teacher.id}`}
+                                  aria-label={`FTE for ${teacher.name}`}
+                                  value={Number(teacher.fte ?? 1.0)}
                                   onChange={(e) => {
-                                    const fte = parseFloat(e.target.value);
+                                    const nextFte = parseFloat(e.target.value);
+                                    const contractedCore = Math.round(30 * nextFte);
+                                    const minPreps = Math.max(1, Math.round(5 * nextFte));
+                                    const nextMaxPeriods = Math.max(
+                                      1,
+                                      Math.min(Math.round(24 * nextFte), contractedCore - minPreps)
+                                    );
+                                    const nextPtShift =
+                                      nextFte >= 1.0
+                                        ? 'FULL'
+                                        : teacher.ptShift && teacher.ptShift !== 'FULL'
+                                        ? teacher.ptShift
+                                        : 'AM';
                                     setTeachers((prev) =>
                                       prev.map((t) =>
                                         t.id === teacher.id
                                           ? {
                                               ...t,
-                                              fte,
-                                              maxPeriods: Math.round(24 * fte),
-                                              ptShift: fte >= 1.0 ? 'FULL' : t.ptShift === 'FULL' ? 'AM' : t.ptShift,
+                                              fte: nextFte,
+                                              maxPeriods: nextMaxPeriods,
+                                              ptShift: nextPtShift,
                                             }
                                           : t
                                       )
                                     );
-                                  }}
-                                  className="px-2 py-0.5 rounded border border-slate-300 bg-white font-bold text-slate-800 text-[11px] cursor-pointer"
-                                >
-                                  <option value={1.0}>1.0 FTE (30p)</option>
-                                  <option value={0.8}>0.8 FTE (24p)</option>
-                                  <option value={0.6}>0.6 FTE (18p)</option>
-                                  <option value={0.5}>0.5 FTE (15p)</option>
-                                  <option value={0.4}>0.4 FTE (12p)</option>
-                                </select>
-                              </div>
-                              {teacher.fte < 1.0 ? (
-                                <select
-                                  value={teacher.ptShift || 'AM'}
-                                  onChange={(e) => {
-                                    const shift = e.target.value;
-                                    setTeachers((prev) =>
-                                      prev.map((t) => (t.id === teacher.id ? { ...t, ptShift: shift } : t))
+                                    notify(
+                                      `Updated ${teacher.name} to ${nextFte.toFixed(1)} FTE (${nextMaxPeriods}p cap).`
                                     );
                                   }}
-                                  className="mt-1 px-2 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-900 font-semibold text-[11px]"
+                                  className="px-2 py-1 rounded border border-slate-300 bg-white font-bold text-slate-800 text-[11px] cursor-pointer"
                                 >
-                                  <option value="AM">AM Shift (Free End of Day)</option>
-                                  <option value="PM">PM Shift (Free Start of Day)</option>
+                                  <option value={1.0}>1.0 FTE</option>
+                                  <option value={0.9}>0.9 FTE</option>
+                                  <option value={0.8}>0.8 FTE</option>
+                                  <option value={0.7}>0.7 FTE</option>
+                                  <option value={0.6}>0.6 FTE</option>
+                                  <option value={0.5}>0.5 FTE</option>
+                                  <option value={0.4}>0.4 FTE</option>
+                                  <option value={0.3}>0.3 FTE</option>
+                                  <option value={0.2}>0.2 FTE</option>
                                 </select>
-                              ) : (
-                                <span className="text-[11px] text-slate-400 block mt-0.5">Full-Time (P1–P5)</span>
-                              )}
-                            </td>
-                            <td className="p-3">
-                              <div className="flex items-center gap-1 font-semibold text-slate-800">
-                                <input
-                                  type="number"
-                                  min={1}
-                                  max={25}
-                                  value={teacher.maxPeriods ?? st.effectiveCap}
-                                  onChange={(e) => {
-                                    const val = Math.max(1, Math.min(25, Number(e.target.value) || 1));
-                                    setTeachers((prev) =>
-                                      prev.map((t) => (t.id === teacher.id ? { ...t, maxPeriods: val } : t))
-                                    );
-                                  }}
-                                  className="w-14 px-1.5 py-0.5 rounded border border-slate-300 bg-white text-xs font-bold"
-                                />
-                                <span>p max</span>
-                              </div>
-                              <div className="text-[10px] text-slate-500 mt-0.5">
-                                Min preps: {st.exactMinPrep} ({st.minPreps})
+                                {Number(teacher.fte ?? 1.0) < 1.0 && (
+                                  <select
+                                    aria-label={`Part-time shift for ${teacher.name}`}
+                                    value={teacher.ptShift === 'PM' ? 'PM' : 'AM'}
+                                    onChange={(e) => {
+                                      const ptShift = e.target.value;
+                                      setTeachers((prev) =>
+                                        prev.map((t) => (t.id === teacher.id ? { ...t, ptShift } : t))
+                                      );
+                                    }}
+                                    className="px-1.5 py-1 rounded border border-indigo-200 bg-indigo-50 text-indigo-900 font-semibold text-[10px] cursor-pointer"
+                                  >
+                                    <option value="AM">AM (Free End)</option>
+                                    <option value="PM">PM (Free Start)</option>
+                                  </select>
+                                )}
                               </div>
                             </td>
+                            <td className="p-3 font-semibold text-slate-700 whitespace-nowrap">{st.effectiveCap}p</td>
                             <td className="p-3">
                               <div className="flex items-center justify-between text-[11px] mb-1">
                                 <span className="font-bold">
-                                  {st.s1Core}/{st.effectiveCap}p
+                                  {st.peakLoad}/{st.effectiveCap}p
                                 </span>
                                 <span
                                   className={
-                                    st.s1Preps < st.minPreps ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'
+                                    st.minActualPreps < st.minPreps
+                                      ? 'text-rose-600 font-bold'
+                                      : 'text-emerald-700 font-semibold'
                                   }
                                 >
-                                  {st.s1Preps} preps
+                                  {st.minActualPreps} preps
                                 </span>
                               </div>
                               <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                                 <div
                                   className={`h-full ${
-                                    st.s1Core > st.effectiveCap ? 'bg-rose-500' : 'bg-indigo-600'
+                                    st.peakLoad > st.effectiveCap ? 'bg-rose-500' : 'bg-indigo-600'
                                   }`}
-                                  style={{ width: `${s1Pct}%` }}
-                                />
-                              </div>
-                            </td>
-                            <td className="p-3">
-                              <div className="flex items-center justify-between text-[11px] mb-1">
-                                <span className="font-bold">
-                                  {st.s2Core}/{st.effectiveCap}p
-                                </span>
-                                <span
-                                  className={
-                                    st.s2Preps < st.minPreps ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'
-                                  }
-                                >
-                                  {st.s2Preps} preps
-                                </span>
-                              </div>
-                              <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-                                <div
-                                  className={`h-full ${
-                                    st.s2Core > st.effectiveCap ? 'bg-rose-500' : 'bg-emerald-600'
-                                  }`}
-                                  style={{ width: `${s2Pct}%` }}
+                                  style={{ width: `${peakPct}%` }}
                                 />
                               </div>
                             </td>
