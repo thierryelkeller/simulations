@@ -190,25 +190,61 @@
 
     // Staff with Language, Grade Band, FTE, and Part-Time Shift Preference ('FULL' | 'AM' | 'PM')
     const INITIAL_TEACHERS = [
-      { id: 'T01', name: 'M. Tremblay', lang: 'FI', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
-      { id: 'T02', name: 'Mme. Gagnon', lang: 'FI', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
-      { id: 'T03', name: 'Ms. Henderson', lang: 'ENG', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
-      { id: 'T04', name: 'Mr. Kowalski', lang: 'ENG', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
-      { id: 'T05', name: 'Mme. Roy', lang: 'BILINGUAL', bands: ['7-8', '9'], fte: 1.0, maxPeriods: 25, ptShift: 'FULL', defaultRoom: 'R105' },
-      { id: 'T06', name: 'Mr. Vance', lang: 'ENG', bands: ['7-8', '9'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
-      { id: 'T07', name: 'Mme. Morin', lang: 'FI', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
-      { id: 'T08', name: 'Ms. Okafor', lang: 'ENG', bands: ['7-8'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
-      { id: 'T09', name: 'M. Bouchard', lang: 'FI', bands: ['9'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T10', name: 'Mme. Lefebvre', lang: 'FI', bands: ['9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
-      { id: 'T11', name: 'Ms. Sinclair', lang: 'ENG', bands: ['9'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T12', name: 'Mr. Peters', lang: 'ENG', bands: ['9', '10-12'], fte: 1.0, maxPeriods: 25, ptShift: 'FULL', defaultRoom: 'R204' },
-      { id: 'T13', name: 'M. Pelletier', lang: 'FI', bands: ['10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI1' },
-      { id: 'T14', name: 'Mme. Caron', lang: 'BILINGUAL', bands: ['10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
-      { id: 'T15', name: 'Dr. Nair', lang: 'ENG', bands: ['10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI2' },
-      { id: 'T16', name: 'Ms. Gallagher', lang: 'ENG', bands: ['10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
-      { id: 'T17', name: 'Mr. McLeod', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 25, ptShift: 'FULL', defaultRoom: 'GYM1' },
-      { id: 'T18', name: 'Mr. Klassen', lang: 'ENG', bands: ['7-8', '9', '10-12'], fte: 0.8, maxPeriods: 20, ptShift: 'AM', defaultRoom: 'SHOP' },
-      { id: 'T19', name: 'Mme. Dubois', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 0.6, maxPeriods: 15, ptShift: 'PM', defaultRoom: 'BAND' },
+      { id: 'T01', name: 'Bayala, Claude', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
+      { id: 'T02', name: 'Bento-Teves, Gorette', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
+      { id: 'T03', name: 'Bevan, Michelle', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
+      { id: 'T04', name: 'Boila, Aaron', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
+      { id: 'T05', name: 'Bonnin, Christophe', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
+      { id: 'T06', name: 'Bray, Roxana', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
+      { id: 'T07', name: 'Briol, Alan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
+      { id: 'T08', name: 'Brolley, Sarah', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
+      { id: 'T09', name: 'Burns, Katelyn', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
+      { id: 'T10', name: 'Carranza, Jennifer', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
+      { id: 'T11', name: 'Cisse, Abdou', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
+      { id: 'T12', name: 'Contractor, Chhaya', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
+      { id: 'T13', name: 'Correia, Saul', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI1' },
+      { id: 'T14', name: 'Cotton, Chantelle', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
+      { id: 'T15', name: 'Denbrok, Jessica', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SCI2' },
+      { id: 'T16', name: 'Dent, Tania', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
+      { id: 'T17', name: 'Donald, Megan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'GYM1' },
+      { id: 'T18', name: 'Favelle, Chelsea', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'SHOP' },
+      { id: 'T19', name: 'Friesen, Kelly', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'BAND' },
+      { id: 'T20', name: 'Fuentes, Don', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
+      { id: 'T21', name: 'Gougeon, Michelle', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
+      { id: 'T22', name: 'Grunsten, Cory', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
+      { id: 'T23', name: 'Harper, Kirkland', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
+      { id: 'T24', name: 'Hill, Tara', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
+      { id: 'T25', name: 'Hoydalo, Kylie', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
+      { id: 'T26', name: 'Isla, Isiah', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
+      { id: 'T27', name: 'Karpiak, John', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
+      { id: 'T28', name: 'Kendle, Matthew', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
+      { id: 'T29', name: 'Klym, Jesse', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
+      { id: 'T30', name: 'Labossiere, Nicholas', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
+      { id: 'T31', name: 'Loumi, Sofiene', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
+      { id: 'T32', name: 'MacGillivray, Allan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
+      { id: 'T33', name: 'Madrid, Nicolas', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
+      { id: 'T34', name: 'Madsen, Vanessa', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
+      { id: 'T35', name: 'Masi, Adam', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
+      { id: 'T36', name: 'Medeiros, Randy', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
+      { id: 'T37', name: 'Menzies, Cameron', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
+      { id: 'T38', name: 'Meyer, Roman', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
+      { id: 'T39', name: 'Neil, Melissa', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
+      { id: 'T40', name: 'Ngantian Angeles, Sabrina', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
+      { id: 'T41', name: 'North, Alan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
+      { id: 'T42', name: 'Onofriechuk, Stacie', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
+      { id: 'T43', name: 'Orysiuk, Dallas', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
+      { id: 'T44', name: 'Rasmussen, Dylan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R101' },
+      { id: 'T45', name: 'Rempel, Chris', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R102' },
+      { id: 'T46', name: 'Roberts, Gabriel', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R103' },
+      { id: 'T47', name: 'Sisk, Joel', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R104' },
+      { id: 'T48', name: 'Smith, Deanna', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R105' },
+      { id: 'T49', name: 'Stemkoski, Sarah Violet', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R106' },
+      { id: 'T50', name: 'Sylvestre, Dan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R107' },
+      { id: 'T51', name: 'Unger, Hailey', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R108' },
+      { id: 'T52', name: 'Varnes, Matthew', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R201' },
+      { id: 'T53', name: 'Wiens, Ryan', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R202' },
+      { id: 'T54', name: 'Zagari, Caitlin', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R203' },
+      { id: 'T55', name: 'Zaurrini, Stefania', lang: 'BILINGUAL', bands: ['7-8', '9', '10-12'], fte: 1.0, maxPeriods: 24, ptShift: 'FULL', defaultRoom: 'R204' },
     ];
 
     // Non-Negotiable Sports Academies (Hockey & Softball by Individual Grades — replaces compulsory Phys Ed)
@@ -534,7 +570,7 @@
           'Import teaching staff with language qualifications, grade bands, FTE, prorated max periods (24–25 for 1.0 FTE; prorated for part-time), and part-time shift preference (FULL, AM = Free End of Day, PM = Free Start of Day).',
         columns: [
           { name: 'id', required: true, values: 'Unique Teacher ID (e.g., T01)', example: 'T01' },
-          { name: 'name', required: true, values: 'Full display name', example: 'M. Tremblay' },
+          { name: 'name', required: true, values: 'Full display name', example: 'Bayala, Claude' },
           { name: 'language', required: true, values: 'ENG | FI | Bilingual', example: 'FI' },
           { name: 'gradeBand', required: true, values: '7-8 | 9 | 10-12 | All (or 7-8;9)', example: '7-8' },
           { name: 'fte', required: false, values: 'Decimal 0.1 – 1.0 (default: 1.0)', example: '1.0' },
@@ -543,11 +579,11 @@
           { name: 'defaultRoom', required: false, values: 'Default Room ID', example: 'R101' },
         ],
         sampleCsv: `id,name,language,gradeBand,fte,maxPeriods,ptShift,defaultRoom
-T01,M. Tremblay,FI,7-8,1.0,24,FULL,R101
-T02,Mme. Gagnon,FI,7-8,1.0,24,FULL,R102
-T03,Ms. Henderson,ENG,7-8,1.0,24,FULL,R103
-T18,Mr. Klassen,ENG,All,0.8,20,AM,SHOP
-T19,Mme. Dubois,Bilingual,All,0.6,15,PM,BAND`,
+T01,"Bayala, Claude",FI,7-8,1.0,24,FULL,R101
+T02,"Bento-Teves, Gorette",FI,7-8,1.0,24,FULL,R102
+T03,"Bevan, Michelle",ENG,7-8,1.0,24,FULL,R103
+T18,"Favelle, Chelsea",ENG,All,0.8,20,AM,SHOP
+T19,"Friesen, Kelly",Bilingual,All,0.6,15,PM,BAND`,
       },
       rooms: {
         key: 'rooms',
@@ -3224,20 +3260,74 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
 
                         return (
                           <tr key={teacher.id} className="hover:bg-slate-50">
-                            <td className="p-3 font-bold text-slate-900">{teacher.name}</td>
-                            <td className="p-3">
-                              <span
-                                className={`px-2 py-0.5 rounded font-semibold border text-[10px] mr-1.5 ${getTrackBadgeStyle(
-                                  teacher.lang
-                                )}`}
-                              >
-                                {teacher.lang}
-                              </span>
-                              <span className="text-slate-600 font-medium">Gr {teacher.bands.join(', ')}</span>
+                            <td className="p-3 font-bold text-slate-900">
+                              <span className="text-[10px] font-mono text-slate-400 mr-1.5">{teacher.id}</span>
+                              {teacher.name}
                             </td>
                             <td className="p-3">
-                              <div className="font-bold text-slate-800">
-                                {teacher.fte.toFixed(1)} FTE ({st.contractedCore}p)
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <select
+                                  value={teacher.lang}
+                                  onChange={(e) => {
+                                    const lang = e.target.value;
+                                    setTeachers((prev) =>
+                                      prev.map((t) => (t.id === teacher.id ? { ...t, lang } : t))
+                                    );
+                                  }}
+                                  className={`px-2 py-0.5 rounded font-semibold border text-[10px] cursor-pointer ${getTrackBadgeStyle(
+                                    teacher.lang
+                                  )}`}
+                                >
+                                  <option value="ENG">ENG</option>
+                                  <option value="FI">FI</option>
+                                  <option value="BILINGUAL">BILINGUAL</option>
+                                </select>
+                                <select
+                                  value={teacher.bands.join(',')}
+                                  onChange={(e) => {
+                                    const bands = e.target.value.split(',');
+                                    setTeachers((prev) =>
+                                      prev.map((t) => (t.id === teacher.id ? { ...t, bands } : t))
+                                    );
+                                  }}
+                                  className="px-2 py-0.5 rounded border border-slate-300 bg-white text-slate-700 font-medium text-[11px] cursor-pointer"
+                                >
+                                  <option value="7-8">Gr 7–8</option>
+                                  <option value="9">Gr 9</option>
+                                  <option value="10-12">Gr 10–12</option>
+                                  <option value="7-8,9">Gr 7–9</option>
+                                  <option value="9,10-12">Gr 9–12</option>
+                                  <option value="7-8,9,10-12">All (7–12)</option>
+                                </select>
+                              </div>
+                            </td>
+                            <td className="p-3">
+                              <div className="flex items-center gap-1.5">
+                                <select
+                                  value={teacher.fte}
+                                  onChange={(e) => {
+                                    const fte = parseFloat(e.target.value);
+                                    setTeachers((prev) =>
+                                      prev.map((t) =>
+                                        t.id === teacher.id
+                                          ? {
+                                              ...t,
+                                              fte,
+                                              maxPeriods: Math.round(24 * fte),
+                                              ptShift: fte >= 1.0 ? 'FULL' : t.ptShift === 'FULL' ? 'AM' : t.ptShift,
+                                            }
+                                          : t
+                                      )
+                                    );
+                                  }}
+                                  className="px-2 py-0.5 rounded border border-slate-300 bg-white font-bold text-slate-800 text-[11px] cursor-pointer"
+                                >
+                                  <option value={1.0}>1.0 FTE (30p)</option>
+                                  <option value={0.8}>0.8 FTE (24p)</option>
+                                  <option value={0.6}>0.6 FTE (18p)</option>
+                                  <option value={0.5}>0.5 FTE (15p)</option>
+                                  <option value={0.4}>0.4 FTE (12p)</option>
+                                </select>
                               </div>
                               {teacher.fte < 1.0 ? (
                                 <select
@@ -3254,14 +3344,27 @@ C10-E1,Phys Ed 30F / 40F (Non-Academy),Bilingual,Full Year,E,6,T17,GYM1,true`,
                                   <option value="PM">PM Shift (Free Start of Day)</option>
                                 </select>
                               ) : (
-                                <span className="text-[11px] text-slate-400">Full-Time (P1–P5)</span>
+                                <span className="text-[11px] text-slate-400 block mt-0.5">Full-Time (P1–P5)</span>
                               )}
                             </td>
                             <td className="p-3">
-                              <div className="font-semibold text-slate-800">
-                                {st.effectiveCap}p max
+                              <div className="flex items-center gap-1 font-semibold text-slate-800">
+                                <input
+                                  type="number"
+                                  min={1}
+                                  max={25}
+                                  value={teacher.maxPeriods ?? st.effectiveCap}
+                                  onChange={(e) => {
+                                    const val = Math.max(1, Math.min(25, Number(e.target.value) || 1));
+                                    setTeachers((prev) =>
+                                      prev.map((t) => (t.id === teacher.id ? { ...t, maxPeriods: val } : t))
+                                    );
+                                  }}
+                                  className="w-14 px-1.5 py-0.5 rounded border border-slate-300 bg-white text-xs font-bold"
+                                />
+                                <span>p max</span>
                               </div>
-                              <div className="text-[10px] text-slate-500">
+                              <div className="text-[10px] text-slate-500 mt-0.5">
                                 Min preps: {st.exactMinPrep} ({st.minPreps})
                               </div>
                             </td>
